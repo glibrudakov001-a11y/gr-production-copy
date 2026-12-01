@@ -414,14 +414,29 @@ legend{font:500 14px/1.35 var(--body);letter-spacing:0;text-transform:none;color
 }
 
 /* ===== cookie banner ===== */
-.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:560px;padding:20px 22px;border-radius:8px;background:rgba(23,20,26,.97);border:1px solid var(--line-strong);box-shadow:0 20px 60px rgba(0,0,0,.5);display:none;flex-direction:column;gap:16px}
-.ck.on{display:flex}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:560px;padding:20px 22px;border-radius:8px;background:#17141a;border:1px solid var(--line-strong);box-shadow:0 20px 60px rgba(0,0,0,.5);display:none;max-height:80vh;overflow:auto}
+.ck.on{display:block}
+.ck-l1,.ck-l2{display:flex;flex-direction:column;gap:14px}
+.ck-l1[hidden],.ck-l2[hidden]{display:none}
 .ck-text{margin:0;font-size:14px;line-height:1.5;color:var(--text)}
 .ck-text a{color:var(--text);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-.ck-btns{display:flex;gap:10px;flex-wrap:wrap}
-.ck-btns .btn{flex:1 1 160px;min-height:44px;padding:0 18px}
+.ck-btns{display:flex;gap:10px}
+/* "Accept" and "Decline" (and "Save" / "Back") are identical in size, colour and weight — AEPD */
+.ck-btn{flex:1 1 0;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.1);color:var(--text);font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer;transition:background .2s}
+.ck-btn:hover{background:rgba(255,255,255,.18)}
+.ck-btn:focus-visible,.ck-link:focus-visible,.ck-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ck-link{align-self:flex-start;padding:2px 0;border:0;background:none;color:var(--muted,#b8b2bd);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ck-h{margin:0;font-weight:700;font-size:15px}
+.ck-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line-strong)}
+.ck-row-txt{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.45;color:var(--muted,#b8b2bd)}
+.ck-row-txt b{font-size:14px;color:var(--text)}
+.ck-always{font-size:12px;color:var(--muted,#b8b2bd);white-space:nowrap}
+.ck-switch{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;margin:0;border-radius:999px;background:rgba(255,255,255,.2);position:relative;cursor:pointer;transition:background .2s}
+.ck-switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.ck-switch:checked{background:var(--accent)}
+.ck-switch:checked::after{transform:translateX(20px)}
 body.ck-open .mbar{visibility:hidden}
-@media (max-width:720px){.ck{left:0;right:0;bottom:0;max-width:none;border-radius:0;border-width:1px 0 0;padding:18px var(--pad) calc(18px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:720px){.ck{left:0;right:0;bottom:0;max-width:none;max-height:60vh;border-radius:0;border-width:1px 0 0;padding:16px var(--pad) calc(16px + env(safe-area-inset-bottom,0px))}.ck-l1,.ck-l2{gap:12px}.ck-text{font-size:13.5px}}
 
 /* ===== footer legal links, privacy note in forms ===== */
 .foot-legal{display:flex;gap:18px;flex-wrap:wrap;width:100%}

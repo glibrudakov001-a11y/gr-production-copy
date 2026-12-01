@@ -9,6 +9,9 @@ const SITE = {
   /* Site languages that are switched on. The Spanish texts stay in the code: add 'es' back here (and the ES button in the pages) to bring it back. */
   langs: ['ru','en'],
   /* Google Apps Script web app URL (see google-apps-script/README.md). Empty = leads go to WhatsApp only. */
+  /* Server endpoint that forwards PageView / ViewContent / Contact to the Meta Conversions API (api/capi.js works on Vercel only).
+     Empty = off. The Lead event goes to Conversions API through the Google Apps Script (google-apps-script/leads.gs), whatever the hosting. */
+  capiEndpoint: '',
   leadsEndpoint: 'https://script.google.com/macros/s/AKfycbya89YpeqR7c74vf4GfUQIfeXYbFmgUZdx1zaO3ZdTtWO6NyaptHpDTPmpT0p5tzCFh/exec',
   /* Data controller shown on the privacy page. Empty email = WhatsApp is shown as the contact. */
   legal: { name: 'Glib Rudakov', email: 'glibrudakov@gmail.com', city: 'Valencia, España' },
@@ -39,19 +42,19 @@ ru:{skip:"К содержанию",photo_tag:"GLIB · DOP",rev_k:"Отзывы",
 q_next:"Дальше",q_back:"Назад",q_opt:"по желанию",q_pick:"Выберите вариант",q_fill:"Заполните это поле",q_when:"Когда нужна съёмка?",w1:"В ближайшие 1–2 недели",w2:"В этом месяце",w3:"Через 1–3 месяца",f_phone:"Номер WhatsApp",f_phone_ph:"+34 600 000 000",ph_empty:"Укажите номер, чтобы Глиб мог ответить",ph_cc:"Добавьте код страны, например +34",ph_long:"В номере лишние цифры — проверьте",ph_short:"Номер слишком короткий — проверьте",ph_es:"Испанские номера начинаются с 6, 7, 8 или 9",f_name:"Имя",f_name_ph:"Как к вам обращаться",f_msg:"Пара слов о проекте",f_note:"Без спама. Отвечаю лично.",f_btn:"Отправить в WhatsApp",
 f_ok:"Открываем WhatsApp с вашей заявкой. Если окно не открылось, проверьте блокировщик всплывающих окон.",f_err:"Напишите, как к вам обращаться.",
 wa_name:"Имя",wa_page:"Страница",lb_close:"Закрыть",play:"смотреть со звуком",
-ck_text:"Мы используем cookie Meta и Microsoft Clarity, чтобы понимать, как работает сайт, и показывать рекламу. Они включатся, только если вы согласитесь.",ck_more:"Подробнее",ck_accept:"Принять",ck_reject:"Только необходимые",ck_settings:"Настройки cookie",ck_label:"Согласие на cookie",
+ck_text:"Разрешите аналитику? Так мы понимаем, какие работы показывать бизнесам вроде вашего. Без спама и передачи данных третьим лицам кроме рекламных платформ.",ck_more:"Подробнее",ck_accept:"Принять",ck_reject:"Отклонить",ck_settings:"Настройки cookies",ck_label:"Согласие на cookies",ck_cust:"Настроить",ck_h:"Настройки cookies",ck_tech_t:"Технические",ck_tech_d:"Запоминают язык и ваш выбор. Работают всегда.",ck_always:"Всегда",ck_an_t:"Аналитика и реклама",ck_an_d:"Meta Pixel и Microsoft Clarity: какие работы смотрят и откуда приходят посетители.",ck_save:"Сохранить",ck_back:"Назад",wa_src:"источник",
 privacy:"Политика конфиденциальности",ct_direct:"Или напишите напрямую:",u_mln:" млн",rec2_hint:"Нажмите REC, чтобы включить работы",rec2_live:"Идёт запись. Нажмите на ролик, чтобы смотреть со звуком.",rec2_sr:"Включить запись: оживить работы",f_privacy:"Отправляя заявку, вы соглашаетесь с",f_privacy_link:"политикой конфиденциальности"},
 en:{skip:"Skip to content",photo_tag:"GLIB · DOP",rev_k:"Reviews",rev_h:"What clients say.",rev_tr:"Translated from Russian",
 q_next:"Next",q_back:"Back",q_opt:"optional",q_pick:"Choose an option",q_fill:"Please fill this in",q_when:"When do you need the shoot?",w1:"In the next 1–2 weeks",w2:"This month",w3:"In 1–3 months",f_phone:"WhatsApp number",f_phone_ph:"+34 600 000 000",ph_empty:"Add your number so Glib can reply",ph_cc:"Add the country code, e.g. +34",ph_long:"Too many digits — please check",ph_short:"The number is too short — please check",ph_es:"Spanish numbers start with 6, 7, 8 or 9",f_name:"Name",f_name_ph:"What should I call you",f_msg:"A few words about the project",f_note:"No spam. I reply personally.",f_btn:"Send via WhatsApp",
 f_ok:"Opening WhatsApp with your request. If nothing opened, check your pop-up blocker.",f_err:"Please tell me your name.",
 wa_name:"Name",wa_page:"Page",lb_close:"Close",play:"watch with sound",
-ck_text:"We use Meta and Microsoft Clarity cookies to understand how the site works and to show ads. They are switched on only if you agree.",ck_more:"Learn more",ck_accept:"Accept",ck_reject:"Only necessary",ck_settings:"Cookie settings",ck_label:"Cookie consent",
+ck_text:"Allow analytics? It helps us understand which work to show businesses like yours. No spam, and no data shared with third parties other than ad platforms.",ck_more:"Learn more",ck_accept:"Accept",ck_reject:"Decline",ck_settings:"Cookie settings",ck_label:"Cookie consent",ck_cust:"Customize",ck_h:"Cookie settings",ck_tech_t:"Technical",ck_tech_d:"Remember your language and your choice. Always on.",ck_always:"Always",ck_an_t:"Analytics and advertising",ck_an_d:"Meta Pixel and Microsoft Clarity: which work people watch and where visitors come from.",ck_save:"Save",ck_back:"Back",wa_src:"source",
 privacy:"Privacy policy",ct_direct:"Or reach me directly:",u_mln:"M",rec2_hint:"Press REC to bring the work to life",rec2_live:"Recording. Tap a film to watch it with sound.",rec2_sr:"Start recording: bring the work to life",f_privacy:"By sending the request you agree to the",f_privacy_link:"privacy policy"},
 es:{skip:"Ir al contenido",photo_tag:"GLIB · DOP",rev_k:"Opiniones",rev_h:"Lo que dicen los clientes.",rev_tr:"Traducido del ruso",
 q_next:"Siguiente",q_back:"Atrás",q_opt:"opcional",q_pick:"Elige una opción",q_fill:"Rellena este campo",q_when:"¿Cuándo necesitas el rodaje?",w1:"En 1–2 semanas",w2:"Este mes",w3:"En 1–3 meses",f_phone:"Número de WhatsApp",f_phone_ph:"+34 600 000 000",ph_empty:"Añade tu número para que Glib pueda responder",ph_cc:"Añade el prefijo del país, p. ej. +34",ph_long:"Sobran dígitos, revisa el número",ph_short:"El número es demasiado corto",ph_es:"Los números españoles empiezan por 6, 7, 8 o 9",f_name:"Nombre",f_name_ph:"¿Cómo te llamas?",f_msg:"Unas palabras sobre el proyecto",f_note:"Sin spam. Respondo personalmente.",f_btn:"Enviar por WhatsApp",
 f_ok:"Abriendo WhatsApp con tu solicitud. Si no se abre, revisa el bloqueador de ventanas.",f_err:"Dime cómo te llamas.",
 wa_name:"Nombre",wa_page:"Página",lb_close:"Cerrar",play:"ver con sonido",
-ck_text:"Usamos cookies de Meta y Microsoft Clarity para entender cómo funciona la web y mostrar publicidad. Solo se activan si las aceptas.",ck_more:"Más información",ck_accept:"Aceptar",ck_reject:"Solo necesarias",ck_settings:"Configuración de cookies",ck_label:"Consentimiento de cookies",
+ck_text:"¿Permites la analítica? Así entendemos qué trabajos mostrar a negocios como el tuyo. Sin spam y sin ceder datos a terceros salvo a plataformas publicitarias.",ck_more:"Más información",ck_accept:"Aceptar",ck_reject:"Rechazar",ck_settings:"Configuración de cookies",ck_label:"Consentimiento de cookies",ck_cust:"Configurar",ck_h:"Configuración de cookies",ck_tech_t:"Técnicas",ck_tech_d:"Recuerdan tu idioma y tu elección. Siempre activas.",ck_always:"Siempre",ck_an_t:"Analítica y publicidad",ck_an_d:"Meta Pixel y Microsoft Clarity: qué trabajos se ven y de dónde llegan las visitas.",ck_save:"Guardar",ck_back:"Volver",wa_src:"fuente",
 privacy:"Política de privacidad",ct_direct:"O escríbeme directamente:",u_mln:" M",rec2_hint:"Pulsa REC para dar vida a los trabajos",rec2_live:"Grabando. Pulsa un vídeo para verlo con sonido.",rec2_sr:"Empezar a grabar: dar vida a los trabajos",f_privacy:"Al enviar la solicitud aceptas la",f_privacy_link:"política de privacidad"}
 };
 
@@ -62,6 +65,9 @@ const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySe
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const sess={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+/* cookie consent lives in the page <head> (window.grConsent): 'granted' | 'denied' | null (not asked yet or older than 6 months) */
+const consentOk=()=>{try{return window.grConsent&&window.grConsent()==='granted'}catch(e){return false}};
 let LANG='ru';
 const t=k=>{const p=PAGE.T[LANG]||{};return p[k]!=null?p[k]:(SHARED[LANG]||{})[k]};
 const hooks=[];
@@ -69,18 +75,67 @@ const hooks=[];
 /* ---------- tracking: Meta Pixel + Microsoft Clarity ----------
    track(name, params) sends a standard Meta event if the name is one, otherwise a custom event,
    and mirrors the event name to Clarity. Exposed as window.grTrack for future buttons.
-   Automatic: any click on a WhatsApp / phone / email / Instagram / Telegram link = Contact;
-   any element with data-track="EventName" (optional data-track-label) is tracked on click. */
+   Nothing goes to Meta without cookie consent, and nothing breaks if the pixel is blocked.
+   Contact (standard) = the single "got in touch" event: the form (method 'form'), any WhatsApp link ('wa_direct'),
+   any Telegram link ('tg_direct'); at most once per session. Email / phone / Instagram clicks are separate custom events.
+   Any element with data-track="EventName" (optional data-track-label) is tracked on click. */
 const STD_EVENTS=['Lead','Contact','ViewContent','Schedule','SubmitApplication','CompleteRegistration','InitiateCheckout','AddToCart','Search','FindLocation','CustomizeProduct'];
-function track(name,params,opts){
+function track(name,params,opts,isCustom){
   /* Clarity always gets the event (cookieless until consent); Meta Pixel only with cookie consent */
   try{if(window.clarity)clarity('event',name)}catch(e){}
-  if(store.get('gr-consent')!=='all')return;
+  if(!consentOk())return;
   const p=Object.assign({page:PAGE.id||'main',lang:LANG},params||{});
   /* opts.eventID lets the same event be deduplicated later if it is also sent server-side (Conversions API) */
-  try{if(window.fbq)(STD_EVENTS.includes(name)?fbq('track',name,p,opts||{}):fbq('trackCustom',name,p,opts||{}))}catch(e){}
+  opts=Object.assign({},opts||{});const user=opts.user;delete opts.user;
+  if(CAPI_EVENTS.includes(name)&&!opts.eventID)opts.eventID=evId(name);
+  try{if(window.fbq)((STD_EVENTS.includes(name)&&!isCustom)?fbq('track',name,p,opts):fbq('trackCustom',name,p,opts))}catch(e){}
+  if(CAPI_EVENTS.includes(name))capi(name,p,opts.eventID,user);
+}
+/* ---------- Conversions API: the key events are also sent from the server, with the same eventID as the pixel (Meta deduplicates them).
+   Only with cookie consent, like the pixel. Name and phone (Lead only) are hashed on the server before they go to Meta. ---------- */
+const CAPI_EVENTS=['PageView','ViewContent','Contact','Lead'];
+function evId(name){return name.toLowerCase()+'.'+Date.now()+'.'+Math.random().toString(36).slice(2,8)}
+function capi(name,data,eventId,user){
+  try{
+    if(!SITE.capiEndpoint||!consentOk())return;
+    const ck=n=>{const m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''};
+    let vid=store.get('gr-vid');if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);store.set('gr-vid',vid)}
+    const fbclid=new URLSearchParams(location.search).get('fbclid');
+    const body=JSON.stringify({event_name:name,event_id:eventId,event_source_url:location.href.split('#')[0],fbp:ck('_fbp'),fbc:ck('_fbc')||(fbclid?`fb.1.${Date.now()}.${fbclid}`:''),external_id:vid,custom_data:data||{},user:user||undefined});
+    if(navigator.sendBeacon&&navigator.sendBeacon(SITE.capiEndpoint,new Blob([body],{type:'text/plain'})))return;
+    fetch(SITE.capiEndpoint,{method:'POST',keepalive:true,body,headers:{'content-type':'text/plain'}}).catch(()=>{});
+  }catch(e){}
 }
 window.grTrack=track;
+
+/* ---------- UTM: read once (parameters sit before any #anchor), kept for the session ---------- */
+const UTM=(()=>{
+  const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],Q=new URLSearchParams(location.search);
+  let u={};try{u=JSON.parse(sess.get('gr_utm')||'{}')||{}}catch(e){u={}}
+  if(keys.some(k=>Q.get(k))){u={};keys.forEach(k=>{if(Q.get(k))u[k]=Q.get(k).slice(0,100)});sess.set('gr_utm',JSON.stringify(u))}
+  return u;
+})();
+/* "(source: utm_content)" at the end of every prepared WhatsApp text; nothing without utm_content. No consent needed:
+   it only goes into the message the visitor sends themselves. */
+const srcLine=()=>UTM.utm_content?`(${t('wa_src')}: ${UTM.utm_content})`:'';
+function waUrl(text){const l=srcLine();const full=[text,l].filter(Boolean).join('\n\n');return `https://wa.me/${SITE.whatsapp}`+(full?`?text=${encodeURIComponent(full)}`:'')}
+/* what the visitor picked in the form so far (niche on the main page, client type on the real estate page) */
+const formPick=n=>{const r=document.querySelector(`#form input[name="${n}"]:checked`);return r?r.value:undefined};
+const contactCtx=()=>PAGE.id==='real-estate'?{content_category:'real_estate',client_type:formPick('role')}:{content_category:formPick('type')};
+/* Contact: once per session; returns true if it was sent to Meta right now */
+function sendContact(method,extra){
+  if(sess.get('gr_contact')||!consentOk())return false;
+  sess.set('gr_contact','1');
+  track('Contact',Object.assign({method},contactCtx(),extra||{}));
+  return true;
+}
+/* open a messenger after the event: a new tab/app keeps this page alive, so it opens at once;
+   if the browser blocks the new tab (some in-app browsers), go there in this tab, 300 ms later when an event was just sent */
+function openMessenger(url,sent){
+  let w=null;try{w=window.open(url,'_blank')}catch(e){}
+  if(w){try{w.opener=null}catch(e){}return}
+  setTimeout(()=>{location.href=url},sent?300:0);
+}
 try{if(window.clarity)clarity('set','page',PAGE.id||'main')}catch(e){}
 const label=el=>(el.dataset.trackLabel||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);
 const contactMethod=href=>/wa\.me|whatsapp/i.test(href)?'whatsapp':/^tel:/i.test(href)?'phone':/^mailto:/i.test(href)?'email':/instagram\.com/i.test(href)?'instagram':/t\.me\//i.test(href)?'telegram':'';
@@ -89,7 +144,14 @@ document.addEventListener('click',e=>{
   if(el.dataset.track){track(el.dataset.track,{label:label(el)});return}
   const href=el.getAttribute('href')||'';
   const method=contactMethod(href);
-  if(method){track('Contact',{method,label:label(el)});return}
+  if(method==='whatsapp'||method==='telegram'){
+    if(method==='whatsapp'){const m=href.match(/[?&]text=([^&]*)/);let txt='';try{txt=m?decodeURIComponent(m[1]):''}catch(e){}
+      if(srcLine()&&!txt.includes(srcLine()))el.href=waUrl(txt)}   /* source line added right before the browser follows the link */
+    const sent=sendContact(method==='whatsapp'?'wa_direct':'tg_direct',{label:label(el)});
+    if(el.target!=='_blank'){e.preventDefault();openMessenger(el.href,sent)}   /* links that open a new tab need no delay: this page stays open */
+    return;
+  }
+  if(method){track({email:'EmailClick',phone:'PhoneClick',instagram:'InstagramClick'}[method]||'OutboundClick',{label:label(el)});return}
   if(href==='#contact'){const place=el.closest('.nav')?'nav':el.closest('.mbar')?'sticky_bar':el.closest('#hero')?'hero':((el.closest('section')||{}).id||'other');track('CTAClick',{label:label(el),place});return}
   if(/real-estate\//.test(href))track('OpenRealEstatePage',{label:label(el)});
 },true);
@@ -116,7 +178,7 @@ function setLang(l){
   store.set('gr-lang',l);
   hooks.forEach(f=>{try{f(l)}catch(e){}});
 }
-$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==LANG)track('LangSwitch',{to:b.dataset.lang});setLang(b.dataset.lang)}));
 
 /* ---------- nav ---------- */
 const nav=$('#nav');let navSolid=false;
@@ -227,8 +289,11 @@ const lbBox=lb&&lb.querySelector('.box');
 const isH=name=>!!document.querySelector(`[data-v="${name}"][data-orient="h"],[data-v-en="${name}"][data-orient="h"]`);
 if(lbv)lbv.addEventListener('loadedmetadata',()=>{if(lbBox&&lbv.videoWidth)lbBox.classList.toggle('h',lbv.videoWidth>lbv.videoHeight)});
 function openLb(name){if(!lb)return;lastFocus=document.activeElement;if(lbBox)lbBox.classList.toggle('h',isH(name));lbv.src=`${BASE}v/${name}.mp4`;lbv.muted=false;lbv.volume=1;lb.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>{const c=$('#lbclose');c&&c.focus({preventScroll:true})},30);reels.forEach(r=>{const v=r.querySelector('video');if(v)v.pause()});lbv.play().catch(()=>{});$('#lbclose').focus()}
-function closeLb(){lb.classList.remove('open');lbv.pause();lbv.removeAttribute('src');lbv.load();document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
-reels.forEach(r=>r.addEventListener('click',()=>{openLb(srcOf(r));track('ViewContent',{content_type:'video',content_name:r.dataset.title||r.dataset.v,content_ids:[r.dataset.v]})}));
+/* how far each film is watched in the lightbox: VideoProgress 25 / 50 / 75 / 95 % (once per opening) */
+let lbMarks=new Set();
+if(lbv)lbv.addEventListener('timeupdate',()=>{if(!lbv.duration||!lb.classList.contains('open'))return;const pc=lbv.currentTime/lbv.duration*100;[25,50,75,95].forEach(m=>{if(pc>=m&&!lbMarks.has(m)){lbMarks.add(m);track('VideoProgress',{percent:m,video:(lbv.getAttribute('src')||'').split('/').pop().replace('.mp4','')})}})});
+function closeLb(){lbMarks=new Set();lb.classList.remove('open');lbv.pause();lbv.removeAttribute('src');lbv.load();document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+reels.forEach(r=>r.addEventListener('click',()=>{openLb(srcOf(r));track('VideoOpen',{content_type:'video',content_name:r.dataset.title||r.dataset.v,content_ids:[r.dataset.v]})}));
 /* ---------- hero wall (variant A) ---------- */
 const hw=$('#hero.hwall');
 if(hw){
@@ -249,7 +314,7 @@ if(hw){
   new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;hw.classList.toggle('paused',!onScreen);syncVideos()}).observe(hw);
   canHover.addEventListener('change',syncVideos);RM.addEventListener('change',syncVideos);addEventListener('resize',()=>syncVideos(),{passive:true});
   // click a reel → full film with sound
-  hreels.forEach(r=>r.addEventListener('click',()=>{openLb(srcOf(r));track('ViewContent',{content_type:'video',content_name:r.dataset.title||r.dataset.v,content_ids:[r.dataset.v],place:'hero'})}));
+  hreels.forEach(r=>r.addEventListener('click',()=>{openLb(srcOf(r));track('VideoOpen',{content_type:'video',content_name:r.dataset.title||r.dataset.v,content_ids:[r.dataset.v],place:'hero'})}));
   // phones: self-moving strip that the visitor can also swipe.
   // Motion is a sub-pixel transform on the track (smooth at 60/120 Hz); a swipe hands the offset over to native scrolling.
   if(strip){
@@ -484,6 +549,10 @@ if(quiz){
   quiz.addEventListener('submit',e=>{
     for(let i=0;i<N;i++){if(!validStep(i,false)){e.preventDefault();e.stopImmediatePropagation();if(i!==cur)go(i);validStep(i,true);return}}
   });
+  /* ?niche=food|biz|fashion|podcast|love|estate pre-selects step 1 (no auto-advance, no FormStart) */
+  {const NICHE={food:'food',biz:'business',fashion:'fashion',podcast:'podcast',love:'love_story',estate:'real_estate'};
+   const v=NICHE[(new URLSearchParams(location.search).get('niche')||'').toLowerCase()];
+   const r=v&&quiz.querySelector(`input[name="type"][value="${v}"]`);if(r)r.checked=true}
   applyIf();go(0);
   quizApi={phone:()=>{const f=quiz.elements.phone;const r=f?phoneCheck(f.value):{};return r.ok?r.e164:''},focusFirst:()=>{const f=$('input:not([disabled]),select:not([disabled])',steps[cur]);f&&f.focus({preventScroll:true})}};
 }
@@ -492,7 +561,6 @@ if(quiz){
 const form=$('#form');
 if(form){
   const Q=new URLSearchParams(location.search);
-  const utm=['utm_source','utm_campaign','utm_content'].map(k=>Q.get(k)?k.replace('utm_','')+'='+Q.get(k):'').filter(Boolean).join(', ');
   /* honeypot: invisible to people, bots fill it in */
   const hp=document.createElement('input');hp.type='text';hp.name='company_site';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');hp.style.cssText='position:absolute;left:-9999px;width:1px;height:1px;opacity:0';form.appendChild(hp);
   form.addEventListener('submit',e=>{
@@ -505,9 +573,11 @@ if(form){
     const fbclid=Q.get('fbclid');
     const phone=quizApi?quizApi.phone():val('phone');
     sendLead({lead_id:leadId,page:PAGE.id||'main',lang:LANG,name,phone,role:val('role'),shoot_type:val('type'),when:val('when'),volume:val('volume'),objects:val('objects'),package:val('package'),location:val('location'),link:val('link'),agency:val('agency'),message:val('msg'),
-      utm_source:Q.get('utm_source'),utm_medium:Q.get('utm_medium'),utm_campaign:Q.get('utm_campaign'),utm_content:Q.get('utm_content'),utm_term:Q.get('utm_term'),
+      utm_source:UTM.utm_source,utm_medium:UTM.utm_medium,utm_campaign:UTM.utm_campaign,utm_content:UTM.utm_content,utm_term:UTM.utm_term,
       device:matchMedia('(pointer:coarse)').matches?'mobile':'desktop',referrer:document.referrer,url:location.href.split('#')[0],
-      fbp:cookie('_fbp'),fbc:cookie('_fbc')||(fbclid?`fb.1.${Date.now()}.${fbclid}`:'')});
+      fbp:cookie('_fbp'),fbc:cookie('_fbc')||(fbclid?`fb.1.${Date.now()}.${fbclid}`:''),
+      /* Conversions API for the Lead runs in the Apps Script, only with cookie consent (same as the pixel) */
+      ...(consentOk()?{capi:'1',ua:navigator.userAgent,vid:(store.get('gr-vid')||(()=>{const v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);store.set('gr-vid',v);return v})())}:{})});
     const lines=[t('wa_hi'),'',`${t('wa_name')}: ${name}`];
     $$('[data-wa]',form).forEach(el=>{
       let v='';
@@ -519,46 +589,75 @@ if(form){
       if(v)lines.push(`${String(t(el.dataset.wa)).replace(/[?¿]/g,'').trim()}: ${v}`);
     });
     /* page, ad tags and lead ID go to the sheet only — the WhatsApp text stays short */
-    const url=`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const url=waUrl(lines.join('\n'));
     form.classList.add('sent');
     /* no personal data goes to the pixel: only what was chosen in the form and the ad source */
-    track('Lead',{content_name:PAGE.label||PAGE.id,method:'whatsapp_form',role:val('role'),package:val('package'),shoot_type:val('type'),when:val('when'),volume:val('volume'),objects:val('objects'),value:PACK_PRICE[val('package')]||undefined,currency:PACK_PRICE[val('package')]?'EUR':undefined,utm_source:Q.get('utm_source')||undefined},{eventID:leadId});
-    const w=window.open(url,'_blank','noopener');if(!w)location.href=url;
+    track('Lead',{content_name:PAGE.label||PAGE.id,method:'whatsapp_form',role:val('role'),package:val('package'),shoot_type:val('type'),when:val('when'),volume:val('volume'),objects:val('objects'),value:PACK_PRICE[val('package')]||undefined,currency:PACK_PRICE[val('package')]?'EUR':undefined,utm_source:UTM.utm_source},{eventID:leadId,user:{ph:phone,fn:name}});
+    const sent=sendContact('form');
+    openMessenger(url,sent);
   });
-  let started=false;
-  form.addEventListener('focusin',()=>{if(started)return;started=true;track('FormStart')});
+  /* FormStart: the first real pick in step 1 (niche / client type), once per session; a ?niche= pre-selection does not count */
+  form.addEventListener('change',e=>{
+    const r=e.target;if(!e.isTrusted||r.type!=='radio'||!['type','role'].includes(r.name))return;
+    if(sess.get('gr_formstart')||!consentOk())return;
+    sess.set('gr_formstart','1');
+    track('FormStart',PAGE.id==='real-estate'?{content_category:'real_estate',client_type:r.value}:{content_category:r.value},null,true);
+  });
 }
 
-/* ---------- cookie consent ----------
-   Meta Pixel and Clarity start only after "Accept" (window.grLoadTracking lives in each page's <head>).
-   The choice is kept in localStorage 'gr-consent' = 'all' | 'necessary'.
-   "Cookie settings" in the footer reopens the banner; rejecting after accepting revokes consent and clears the cookies. */
+/* ---------- cookie consent (Spanish AEPD rules) ----------
+   Bottom bar, not a modal: the site stays usable. Layer 1: "Accept" and "Decline" look exactly the same + "Customize".
+   Layer 2: "Analytics and advertising" switch, off by default. Nothing is pre-ticked.
+   The choice is saved in localStorage gr_consent = {status, date} and kept for 6 months (see window.grConsent in <head>).
+   "Cookie settings" in the footer reopens the banner; declining after accepting revokes consent and clears the cookies. */
 const ROOT=BASE.replace(/assets\/$/,'');
 const PRIVACY_URL=ROOT+'privacy/';
-const consentGet=()=>store.get('gr-consent');
+const consentGet=()=>window.grConsent?window.grConsent():null;
+function consentSave(status){try{localStorage.setItem('gr_consent',JSON.stringify({status,date:new Date().toISOString()}))}catch(e){}}
 function wipeTrackingCookies(){
   const h=location.hostname, doms=['',h,'.'+h,'.'+h.split('.').slice(-2).join('.')];
   ['_fbp','_fbc','_clck','_clsk'].forEach(n=>doms.forEach(d=>{document.cookie=`${n}=; Max-Age=0; path=/`+(d?`; domain=${d}`:'')}));
 }
 const ck=document.createElement('div');ck.className='ck';ck.setAttribute('role','region');
-ck.innerHTML='<p class="ck-text"><span></span> <a class="ck-more"></a></p><div class="ck-btns"><button type="button" class="btn btn-ghost ck-reject"></button><button type="button" class="btn btn-accent ck-accept"></button></div>';
+ck.innerHTML='<div class="ck-l1"><p class="ck-text"><span></span> <a class="ck-more"></a></p>'
+  +'<div class="ck-btns"><button type="button" class="ck-btn ck-reject"></button><button type="button" class="ck-btn ck-accept"></button></div>'
+  +'<button type="button" class="ck-link ck-cust"></button></div>'
+  +'<div class="ck-l2" hidden><p class="ck-h"></p>'
+  +'<div class="ck-row"><span class="ck-row-txt"><b class="ck-tech-t"></b><span class="ck-tech-d"></span></span><span class="ck-always"></span></div>'
+  +'<label class="ck-row"><span class="ck-row-txt"><b class="ck-an-t"></b><span class="ck-an-d"></span></span><input type="checkbox" role="switch" class="ck-switch"></label>'
+  +'<div class="ck-btns"><button type="button" class="ck-btn ck-save"></button><button type="button" class="ck-btn ck-back"></button></div></div>';
 document.body.appendChild(ck);
-const ckOpen=v=>{ck.classList.toggle('on',v);document.body.classList.toggle('ck-open',v)};
-ck.querySelector('.ck-more').href=PRIVACY_URL;
-ck.querySelector('.ck-accept').addEventListener('click',()=>{
-  store.set('gr-consent','all');ckOpen(false);
-  if(window.grLoadTracking)window.grLoadTracking();
-  try{window.clarity&&clarity('consentv2',{ad_Storage:'granted',analytics_Storage:'granted'})}catch(e){}
-  try{window.fbq&&fbq('consent','grant')}catch(e){}
+const l1=ck.querySelector('.ck-l1'),l2=ck.querySelector('.ck-l2'),sw=ck.querySelector('.ck-switch');
+const ckLayer=n=>{l1.hidden=n!==1;l2.hidden=n!==2};
+const ckOpen=v=>{if(v){ckLayer(1);sw.checked=consentGet()==='granted'}ck.classList.toggle('on',v);document.body.classList.toggle('ck-open',v)};
+function consentGrant(){
+  consentSave('granted');ckOpen(false);
+  if(window.grPixelOn)window.grPixelOn();   /* fbq('consent','grant') + PageView, Clarity consent (page <head>) */
   track('ConsentGranted');
-});
-ck.querySelector('.ck-reject').addEventListener('click',()=>{
-  const wasOn=consentGet()==='all';store.set('gr-consent','necessary');ckOpen(false);
+  if(window.grPv)capi('PageView',{page:PAGE.id||'main',lang:LANG},window.grPv);
+  if(window.grVcPending)window.grVcPending();
+}
+function consentDeny(){
+  const wasOn=consentGet()==='granted';consentSave('denied');ckOpen(false);
   try{window.clarity&&clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'})}catch(e){}
   try{window.fbq&&fbq('consent','revoke')}catch(e){}
+  window.grPixelGranted=false;
   if(wasOn)wipeTrackingCookies();
+  track('ConsentDenied');   /* Clarity only: the pixel is revoked */
+}
+ck.querySelector('.ck-accept').addEventListener('click',consentGrant);
+ck.querySelector('.ck-reject').addEventListener('click',consentDeny);
+ck.querySelector('.ck-cust').addEventListener('click',()=>{ckLayer(2);sw.focus()});
+ck.querySelector('.ck-back').addEventListener('click',()=>ckLayer(1));
+ck.querySelector('.ck-save').addEventListener('click',()=>{sw.checked?consentGrant():consentDeny()});
+hooks.push(()=>{
+  const q=c=>ck.querySelector(c);
+  q('.ck-text span').textContent=t('ck_text');q('.ck-more').textContent=t('ck_more');q('.ck-more').href=PRIVACY_URL+'#cookies-'+LANG;
+  q('.ck-accept').textContent=t('ck_accept');q('.ck-reject').textContent=t('ck_reject');q('.ck-cust').textContent=t('ck_cust');
+  q('.ck-h').textContent=t('ck_h');q('.ck-tech-t').textContent=t('ck_tech_t');q('.ck-tech-d').textContent=t('ck_tech_d');q('.ck-always').textContent=t('ck_always');
+  q('.ck-an-t').textContent=t('ck_an_t');q('.ck-an-d').textContent=t('ck_an_d');sw.setAttribute('aria-label',t('ck_an_t'));
+  q('.ck-save').textContent=t('ck_save');q('.ck-back').textContent=t('ck_back');ck.setAttribute('aria-label',t('ck_label'));
 });
-hooks.push(()=>{ck.querySelector('.ck-text span').textContent=t('ck_text');ck.querySelector('.ck-more').textContent=t('ck_more');ck.querySelector('.ck-accept').textContent=t('ck_accept');ck.querySelector('.ck-reject').textContent=t('ck_reject');ck.setAttribute('aria-label',t('ck_label'))});
 if(!consentGet())ckOpen(true);
 
 /* footer: privacy policy + cookie settings on every page */
@@ -599,7 +698,7 @@ if(ctLede&&SITE.whatsapp){
   const waBtn=mk(`https://wa.me/${SITE.whatsapp}`,'wa','WhatsApp','ct-wa');
   mk(SITE.telegram?`https://t.me/${SITE.telegram}`:`https://t.me/+${SITE.whatsapp}`,'tg','Telegram','ct-tg');
   ctLede.after(wrap);
-  hooks.push(()=>{lab.textContent=t('ct_direct');waBtn.href=`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t('wa_hi')||'')}`});
+  hooks.push(()=>{lab.textContent=t('ct_direct');waBtn.href=waUrl(t('wa_hi')||'')});
 }
 if(foot){const fc=document.createElement('span');fc.className='foot-contact';contactLinks().forEach((a,i)=>{if(i)fc.append(' · ');fc.append(a)});if(fc.childNodes.length)foot.insertBefore(fc,foot.querySelector('.foot-legal'))}
 
@@ -627,7 +726,7 @@ $$('[data-legal]').forEach(el=>{
     bar.appendChild(wa);
   }
   document.body.appendChild(bar);document.body.classList.add('has-mbar');
-  hooks.push(()=>{cta.textContent=t('cta_request')||t('nav_cta')||t('cta_main');bar.setAttribute('aria-label',cta.textContent);if(wa)wa.href=`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(t('wa_hi')||'')}`});
+  hooks.push(()=>{cta.textContent=t('cta_request')||t('nav_cta')||t('cta_main');bar.setAttribute('aria-label',cta.textContent);if(wa)wa.href=waUrl(t('wa_hi')||'')});
   let heroOn=!!$('#hero'),formOn=false;
   const sync=()=>bar.classList.toggle('on',!heroOn&&!formOn);
   const hero=$('#hero');
@@ -638,7 +737,12 @@ $$('[data-legal]').forEach(el=>{
 
 /* ---------- section views worth knowing about (once per page load) ---------- */
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);track(e.target.dataset.seenEvent)}),{threshold:.4});
-[['#packages','ViewPackages'],['#contact','ViewForm'],['#reviews','ViewReviews']].forEach(([s,n])=>{const el=$(s);if(el&&!el.hidden){el.dataset.seenEvent=n;seen.observe(el)}});
+/* ViewContent (standard): once per page load, when the portfolio (#work) comes into view or the visitor scrolls past half the page */
+{let vc=false;const fire=()=>{if(vc)return;if(!consentOk()){window.grVcPending=fire;return}vc=true;window.grVcPending=null;removeEventListener('scroll',onHalf);io&&io.disconnect();track('ViewContent',{content_type:'portfolio',content_name:PAGE.id==='real-estate'?'real_estate_portfolio':'portfolio'})};
+ const onHalf=()=>{const h=document.documentElement.scrollHeight-innerHeight;if(h>0&&scrollY/h>=.5)fire()};
+ const w=$('#work');const io=w&&'IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))fire()},{threshold:.2}):null;
+ if(io)io.observe(w);addEventListener('scroll',onHalf,{passive:true})}
+[['#work','ViewWorks'],['#case','ViewCase'],['#process','ViewProcess'],['#packages','ViewPackages'],['#reviews','ViewReviews'],['#faq','ViewFAQ'],['#contact','ViewForm']].forEach(([s,n])=>{const el=$(s);if(el&&!el.hidden){el.dataset.seenEvent=n;seen.observe(el)}});
 
 /* ---------- FAQ: which questions people open ---------- */
 $$('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)track('FAQOpen',{question:label(d.querySelector('summary'))})}));
@@ -661,4 +765,5 @@ document.addEventListener('visibilitychange',()=>document.body.classList.toggle(
   setLang(store.get('gr-lang')||auto);
 })();
 heroApi&&heroApi.apply();
+if(window.grPv&&consentOk())capi('PageView',{page:PAGE.id||'main',lang:LANG},window.grPv);
 })();

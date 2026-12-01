@@ -6,16 +6,16 @@
 <title>GR Production · Видеопродакшн в Валенсии</title>
 <meta name="description" content="GR Production: видеосъёмка для бизнеса в Валенсии и по всей Испании. Кулинария, фэшн, подкасты и интервью, love story, недвижимость, рилс для экспертов и брендов.">
 <meta name="theme-color" content="#0e0c10">
-<!-- Domain: when a custom domain is connected, replace https://gr-production.vercel.app in canonical and og:* below -->
-<link rel="canonical" href="https://gr-production.vercel.app/">
+<!-- Domain: when a custom domain is connected, replace https://gr-production.eu in canonical and og:* below -->
+<link rel="canonical" href="https://gr-production.eu/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GR Production">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="GR Production · Видеопродакшн в Валенсии">
 <meta property="og:description" content="Контент это инвестиция, а не расход. Видео для бизнеса в Испании.">
-<meta property="og:url" content="https://gr-production.vercel.app/">
-<meta property="og:image" content="https://gr-production.vercel.app/assets/og-main.jpg">
+<meta property="og:url" content="https://gr-production.eu/">
+<meta property="og:image" content="https://gr-production.eu/assets/og-main.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GR Production — video production in Valencia">
@@ -25,37 +25,55 @@
 <link rel="preload" href="assets/fonts/unbounded-cyrillic-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
-<!-- Tracking. Microsoft Clarity runs for everyone: cookieless (consent "denied") until the visitor accepts cookies.
-     Meta Pixel loads only after "Accept" in the cookie banner (see assets/site.js). -->
+<!-- Tracking. Microsoft Clarity runs cookieless and the Meta Pixel sends nothing until the visitor accepts cookies
+     (banner: assets/site.js). -->
 <script>
 (function(){
-  var consented=false;try{consented=localStorage.getItem('gr-consent')==='all'}catch(e){}
-  /* Microsoft Clarity */
+  /* Cookie consent (Spanish AEPD rules): localStorage gr_consent = {"status":"granted"|"denied","date":ISO}.
+     A choice is valid for 6 months, then the banner asks again. The old key gr-consent is migrated once. */
+  window.grConsent=function(){
+    try{
+      var raw=localStorage.getItem('gr_consent'),old=localStorage.getItem('gr-consent');
+      if(!raw&&old){raw=JSON.stringify({status:old==='all'?'granted':'denied',date:new Date().toISOString()});localStorage.setItem('gr_consent',raw)}
+      if(old)localStorage.removeItem('gr-consent');
+      if(!raw)return null;
+      var c=JSON.parse(raw);
+      if(!c||!c.date||!(Date.now()-Date.parse(c.date)<182*864e5)){localStorage.removeItem('gr_consent');return null}
+      return c.status==='granted'?'granted':'denied';
+    }catch(e){return null}
+  };
+  var granted=window.grConsent()==='granted';
+  /* Microsoft Clarity: cookieless (consent "denied") until the visitor accepts */
   (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   })(window, document, "clarity", "script", "zehzh2i2qh");
-  window.clarity('consentv2',{ad_Storage:consented?'granted':'denied',analytics_Storage:consented?'granted':'denied'});
-  window.grLoadTracking=function(){
-    if(window.grTrackingLoaded)return;window.grTrackingLoaded=true;
+  window.clarity('consentv2',{ad_Storage:granted?'granted':'denied',analytics_Storage:granted?'granted':'denied'});
+  /* Meta Pixel: the code loads for everyone, but consent is revoked right after init,
+     so nothing is sent and no cookies are set until "Accept" (fbq('consent','grant') in window.grPixelOn) */
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1424387709488259');
+  fbq('consent', 'revoke');
+  /* PageView only after consent; the eventID can be reused server-side (Conversions API) so Meta counts the view once */
+  window.grPv='pv.'+Date.now()+'.'+Math.random().toString(36).slice(2,8);
+  window.grPixelOn=function(){
+    if(window.grPixelGranted)return;window.grPixelGranted=true;
     window.clarity('consentv2',{ad_Storage:'granted',analytics_Storage:'granted'});
-    /* Meta Pixel */
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2116482185898263');
-    fbq('track', 'PageView');
+    fbq('consent', 'grant');
+    fbq('track', 'PageView', {}, {eventID: window.grPv});
   };
-  if(consented)window.grLoadTracking();
+  if(granted)window.grPixelOn();
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://gr-production.vercel.app/#business", "name": "GR Production", "url": "https://gr-production.vercel.app/", "image": "https://gr-production.vercel.app/assets/og-main.jpg", "telephone": "+34695275229", "email": "glibrudakov@gmail.com", "priceRange": "от 100 €", "address": {"@type": "PostalAddress", "addressLocality": "Valencia", "addressRegion": "Comunidad Valenciana", "addressCountry": "ES"}, "areaServed": {"@type": "Country", "name": "Spain"}, "founder": {"@type": "Person", "name": "Glib Rudakov", "jobTitle": "Videographer, DOP"}, "sameAs": ["https://t.me/gr_production_eu"], "knowsLanguage": ["ru", "en", "uk"], "description": "Видеопродакшн в Валенсии: рилс, реклама и контент для бизнеса, недвижимости, ресторанов, брендов и мероприятий по всей Испании."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Где вы снимаете?", "acceptedAnswer": {"@type": "Answer", "text": "Базируюсь в Валенсии, выезжаю по всей Испании. Выезд за пределы Валенсии считается отдельно: дорога, питание и, если нужно, проживание."}}, {"@type": "Question", "name": "Что я получу после съёмки?", "acceptedAnswer": {"@type": "Answer", "text": "Готовые смонтированные ролики под рилс, объявления и рекламу. Количество и формат роликов согласуем на брифе под вашу задачу."}}, {"@type": "Question", "name": "Сколько стоит съёмка?", "acceptedAnswer": {"@type": "Answer", "text": "Ролик — в среднем от 100 €, съёмочный день (6 часов) — от 400 €. В цену входит всё: сценарий, съёмка и монтаж. Точную сумму назову после короткого брифа."}}, {"@type": "Question", "name": "Мне нужно что-то готовить?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. План съёмки и сценарии пишу я. От вас нужна локация и пара часов вашего времени."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://gr-production.eu/#business", "name": "GR Production", "url": "https://gr-production.eu/", "image": "https://gr-production.eu/assets/og-main.jpg", "telephone": "+34695275229", "email": "glibrudakov@gmail.com", "priceRange": "от 100 €", "address": {"@type": "PostalAddress", "addressLocality": "Valencia", "addressRegion": "Comunidad Valenciana", "addressCountry": "ES"}, "areaServed": {"@type": "Country", "name": "Spain"}, "founder": {"@type": "Person", "name": "Glib Rudakov", "jobTitle": "Videographer, DOP"}, "sameAs": ["https://t.me/gr_production_eu"], "knowsLanguage": ["ru", "en", "uk"], "description": "Видеопродакшн в Валенсии: рилс, реклама и контент для бизнеса, недвижимости, ресторанов, брендов и мероприятий по всей Испании."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Где вы снимаете?", "acceptedAnswer": {"@type": "Answer", "text": "Базируюсь в Валенсии, выезжаю по всей Испании. Выезд за пределы Валенсии считается отдельно: дорога, питание и, если нужно, проживание."}}, {"@type": "Question", "name": "Что я получу после съёмки?", "acceptedAnswer": {"@type": "Answer", "text": "Готовые смонтированные ролики под рилс, объявления и рекламу. Количество и формат роликов согласуем на брифе под вашу задачу."}}, {"@type": "Question", "name": "Сколько стоит съёмка?", "acceptedAnswer": {"@type": "Answer", "text": "Ролик — в среднем от 100 €, съёмочный день (6 часов) — от 400 €. В цену входит всё: сценарий, съёмка и монтаж. Точную сумму назову после короткого брифа."}}, {"@type": "Question", "name": "Мне нужно что-то готовить?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. План съёмки и сценарии пишу я. От вас нужна локация и пара часов вашего времени."}}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">К содержанию</a>

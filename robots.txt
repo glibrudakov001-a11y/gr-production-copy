@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /privacy/
 
-Sitemap: https://gr-production.vercel.app/sitemap.xml
+Sitemap: https://gr-production.eu/sitemap.xml
