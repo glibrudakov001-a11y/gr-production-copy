@@ -662,3 +662,6 @@ html[lang="ru"] .legal [data-l="ru"],html[lang="en"] .legal [data-l="en"],html[l
 @media (max-width:300px){.ct-btns{grid-template-columns:1fr}}
 /* three or more reviews: one row of equal cards on wide screens, no orphan card */
 @media (min-width:880px){.quotes:has(.quote:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* links with an anchor (ads to /#c-food, menu links): the target lands below the fixed header, not under it */
+html{scroll-padding-top:88px}
+@media (max-width:720px){html{scroll-padding-top:100px}}
